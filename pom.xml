@@ -1,1 +1,24 @@
-
+pipeline {
+    agent any
+    tools {
+        maven 'maven3.9.16'
+        jdk 'java21'
+    }
+    stages {
+        stage ('checkout') {
+            steps {
+                git branch: 'project-2', url: 'https://github.com/sandeepsh1219-eng/simplejavaapp.git'
+            }
+        }
+        stage ('build') {
+            steps {
+                sh 'mvn clean package'
+            }
+        }
+        stage ('post-build') {
+            steps {
+                echo "Build completed done"
+            }
+        } 
+    }
+}   
